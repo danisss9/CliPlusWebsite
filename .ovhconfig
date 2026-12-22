@@ -1,0 +1,7 @@
+; OVH shared hosting configuration
+; Place this file at the root of your web hosting (www/) 
+; PHP 8.3 — change the version in the OVH manager if needed
+app.engine=php
+app.engine.version=8.3
+http.firewall=none
+environment=production

@@ -1,0 +1,73 @@
+name: Deploy website
+
+# Uploads the whole repository to the OVH web hosting over SFTP whenever
+# anything changes on main.
+#
+# Unlike projects that keep the site in a www/ subfolder, this repository
+# IS the website: the repo root is mirrored straight into the hosting's
+# www/ web root. No local www/ mapping, no path filters — the only "www"
+# left is the destination, because OVH always serves sites from www/.
+#
+# Repository settings → Secrets and variables → Actions:
+#   secret    OVH_SFTP_PASSWORD     FTP password of the hosting (OVH Control Panel → FTP-SSH)
+#   variable  OVH_SFTP_HOST         ftp.clusterXXX.hosting.ovh.net
+#   variable  OVH_SFTP_USER         your OVH FTP login
+#   variable  OVH_SSH_KNOWN_HOSTS   the server's host key line, from:
+#                                   ssh-keyscan -t ed25519 ftp.clusterXXX.hosting.ovh.net
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-website
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Lint PHP with PHP 8.4
+        run: |
+          docker run --rm -v "$PWD:/site:ro" php:8.4-cli \
+            sh -c 'find /site -name "*.php" -not -path "*/.git/*" -print0 | xargs -0 -n1 php -l > /dev/null'
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Pin the OVH host key
+        env:
+          KNOWN_HOSTS: ${{ vars.OVH_SSH_KNOWN_HOSTS }}
+        run: |
+          test -n "$KNOWN_HOSTS" || { echo "Set the OVH_SSH_KNOWN_HOSTS variable"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      # Mirrors the repository root into the hosting's www/ folder (hidden files
+      # such as .htaccess and .ovhconfig included). Repo-meta files (.git,
+      # .github, README, the local dev router) are excluded. Files that exist
+      # only on the server are left alone; add --delete to mirror to remove
+      # them too.
+      - name: Upload site over SFTP
+        env:
+          LFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
+          SFTP_HOST: ${{ vars.OVH_SFTP_HOST }}
+          SFTP_USER: ${{ vars.OVH_SFTP_USER }}
+        run: |
+          lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" <<'EOF'
+          set cmd:fail-exit yes
+          set net:max-retries 2
+          set net:reconnect-interval-base 5
+          set sftp:connect-program "ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts"
+          mirror --reverse --verbose --parallel=4 --exclude-glob '.git' --exclude-glob '.git/*' --exclude-glob '.github' --exclude-glob '.github/*' --exclude-glob '.gitignore' --exclude-glob 'README.md' --exclude-glob 'dev-router.php' . www/
+          EOF
