@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- CLI Plus brand mark: same 2x2 dot grid as the site header logo -->
+  <rect x="0"  y="0"  width="28" height="28" rx="8" fill="#dd0031"/>
+  <rect x="36" y="0"  width="28" height="28" rx="8" fill="#512bd4"/>
+  <rect x="0"  y="36" width="28" height="28" rx="8" fill="#00add8"/>
+  <rect x="36" y="36" width="28" height="28" rx="8" fill="#539e43"/>
+</svg>

@@ -25,7 +25,8 @@ $fullTitle       = $pageTitle === SITE_NAME ? SITE_NAME . ' — VS Code extensio
     <meta property="og:url" content="<?= e(abs_url($canonicalSlug ?? '')) ?>">
     <meta property="og:image" content="<?= e(SITE_URL . asset('img/favicon.png')) ?>">
     <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/png" href="<?= e(asset('img/favicon.png')) ?>">
+    <link rel="icon" type="image/png" sizes="128x128" href="<?= e(asset('img/favicon.png')) ?>">
+    <link rel="icon" type="image/svg+xml" href="<?= e(asset('img/favicon.svg')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
 </head>
 <body>

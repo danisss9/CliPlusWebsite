@@ -67,32 +67,32 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="benefit-grid">
             <div class="benefit reveal">
-                <div class="benefit-icon" aria-hidden="true">✨</div>
+                <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></div>
                 <h3>AI-powered auto-fix</h3>
                 <p>Every build error, lint problem and memory leak can be sent to GitHub Copilot or Claude Code with a ready-made, context-aware fix prompt — one click, no copy-paste.</p>
             </div>
             <div class="benefit reveal">
-                <div class="benefit-icon" aria-hidden="true">⌨️</div>
+                <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></svg></div>
                 <h3>Keyboard-first workflow</h3>
                 <p>Every command lives under a memorable chord (<kbd>Ctrl+Shift+A</kbd>, <kbd>D</kbd>, <kbd>G</kbd> or <kbd>N</kbd>). Serve, build, test, debug and analyze without touching the mouse.</p>
             </div>
             <div class="benefit reveal">
-                <div class="benefit-icon" aria-hidden="true">🔍</div>
+                <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
                 <h3>Deep code analysis</h3>
                 <p>AST-based memory-leak detection, performance pitfall scans, interactive dependency graphs and signal graphs — insights normally requiring external tools.</p>
             </div>
             <div class="benefit reveal">
-                <div class="benefit-icon" aria-hidden="true">🛡️</div>
+                <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
                 <h3>Security reviews built in</h3>
                 <p>Scan installed packages for known malware, registry advisories and suspicious install scripts with YARA-X — right from the editor, with exportable reports.</p>
             </div>
             <div class="benefit reveal">
-                <div class="benefit-icon" aria-hidden="true">🆓</div>
+                <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
                 <h3>Free, no sign-in, no license</h3>
                 <p>No accounts, no telemetry sign-up, no paid tiers. Workflow features that other vendors gate behind dev kits are simply included.</p>
             </div>
             <div class="benefit reveal">
-                <div class="benefit-icon" aria-hidden="true">🌐</div>
+                <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
                 <h3>Works in VS Code forks</h3>
                 <p>Published on both the VS Code Marketplace and Open VSX — use CLI Plus in VSCodium, Gitpod, Windsurf, Cursor and other compatible editors.</p>
             </div>
